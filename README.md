@@ -85,3 +85,23 @@ This project is under active development. The current version implements the cor
 - JupyterLab
 - OpenAI API
 - `python-dotenv` for local API key management
+
+## Setup
+
+1. Clone this repository and navigate to the project directory.
+
+2. Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Create a `.env` file in the project directory and add your OpenAI API key:
+
+```text
+OPENAI_API_KEY=your_api_key_here
+```
+
+4. Open `HarnessProject.ipynb` in JupyterLab and run the notebook cells.
+
+The `.env` file is excluded from version control through `.gitignore`, so API credentials remain local and are not committed to the repository.
