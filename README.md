@@ -12,7 +12,7 @@ The sentiment classifier is intentionally simple: the primary focus of the proje
 
 ## Current Features
 
-- Defines evaluation cases with an input and expected output.
+- Defines categorized evaluation cases with an input and expected output.
 - Sends each test input to the model in a separate API request.
 - Captures the model's actual response for each test.
 - Records the input, expected output, and actual output together as structured test results.
@@ -21,16 +21,18 @@ The sentiment classifier is intentionally simple: the primary focus of the proje
   - Number of tests passed
   - Total number of tests run
   - Overall pass rate
-- Prints a summary of evaluation results after the test suite completes.
+  - Pass rate by evaluation category
+- Prints overall and category-level evaluation results after the test suite completes.
 
 ## How It Works
 
-Each test case contains an input and its expected output:
+Each test case contains a category, an input, and its expected output:
 
 ```python
 {
     "input": "Wow, I hate this",
-    "expected": "Negative"
+    "expected": "Negative",
+    "category": "Basic"
 }
 ```
 
@@ -40,6 +42,7 @@ The harness sends each input to the model in a separate request and records the 
 {
     "input": "Wow, I hate this",
     "expected": "Negative",
+    "category": "Basic",
     "actual": "Negative"
 }
 ```
@@ -50,6 +53,7 @@ It then compares the actual and expected outputs and records the result:
 {
     "input": "Wow, I hate this",
     "expected": "Negative",
+    "category": "Basic",
     "actual": "Negative",
     "passed": True
 }
@@ -57,9 +61,14 @@ It then compares the actual and expected outputs and records the result:
 
 Finally, the individual results are aggregated into summary metrics:
 
-```text
-Tests passed: 7 / 7
-Pass rate: 100.0%
+```
+Tests passed: 19 / 20
+Pass rate: 95.0%
+
+Basic: 5 / 5 - 100.0%
+Sarcasm: 5 / 5 - 100.0%
+Negation: 5 / 5 - 100.0%
+Mixed: 4 / 5 - 80.0%
 ```
 
 ## What I'm Exploring
@@ -68,14 +77,12 @@ This project is also a practical exploration of LLM evaluation design: moving fr
 
 ## Project Status
 
-This project is under active development. The current version implements the core evaluation loop using a deliberately simple sentiment-classification task.
+This project is under active development. The current version implements the core evaluation loop, categorized test cases, and category-level performance reporting using a deliberately simple sentiment-classification task.
 
 ## Planned Improvements
 
-- **Evaluation categories:** Organize tests into behavioral categories such as basic classification, ambiguity, mixed sentiment, negation, and sarcasm.
 - **Adversarial evaluation:** Add prompt-injection and instruction-conflict cases to test whether untrusted user content can alter intended model behavior.
 - **Repeated-run testing:** Run the same test suite multiple times and preserve results by run to measure consistency and identify nondeterministic failures.
-- **Category-level reporting:** Report pass rates and failure patterns by evaluation category rather than relying only on an overall score.
 - **Behavioral experiments:** Compare results across controlled changes to prompts, context, models, and other configuration variables to identify conditions associated with failures.
 - **Agent evaluation:** Extend evaluation beyond final text outputs to observable agent behavior such as tool selection, tool arguments, and instruction adherence.
 
